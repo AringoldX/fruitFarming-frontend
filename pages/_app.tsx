@@ -6,6 +6,7 @@ import { startTokenRefresh } from "./api/auth";
 import BackgroundAudio from '../components/audio/BackgroundAudio';
 import { useRouter } from 'next/router';
 import Script from 'next/script';
+import { Analytics } from '@vercel/analytics/next';
 
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
@@ -40,6 +41,7 @@ export default function App({ Component, pageProps }: AppProps) {
       />
       <BackgroundAudio />
       <Component {...pageProps} />
+      <Analytics />
     {/* </Web3ModalProvider> */}
     </>
   );
